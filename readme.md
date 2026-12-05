@@ -47,7 +47,7 @@ SmartAttend is a web-based attendance management system developed using Python a
 
 ## Project Structure
 
-```text
+
 smart_attendance/
 │
 ├── smart_attendance/
@@ -69,7 +69,7 @@ smart_attendance/
 ├── requirements.txt
 ├── README.md
 └── .gitignore
-```
+
 
 *Note: Update this structure if your actual folder organization differs.*
 
@@ -78,13 +78,13 @@ smart_attendance/
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_REPOSITORY_URL
+git clone https://github.com/kunal808-kun/SmartAttend.git
 ```
 
 ### 2. Navigate to the project folder
 
 ```bash
-cd smart_attendance
+cd SmartAttend
 ```
 
 ### 3. Create a virtual environment
@@ -136,3 +136,31 @@ http://127.0.0.1:8000/
 ## Author
 
 Developed as a full-stack Django project.
+
+## Application Screenshots
+
+### Student Dashboard
+![Student Dashboard](screenshots/student-dashboard.png)
+
+### Student Attendance
+![Student Attendance](screenshots/student-attendance.png)
+
+### Faculty Dashboard
+![Faculty Dashboard](screenshots/faculty-dashboard.png)
+
+### Faculty Quick Actions
+![Faculty Actions](screenshots/faculty-actions.png)
+
+### Admin Dashboard
+![Admin Dashboard](screenshots/admin-dashboard.png)
+
+### Admin Quick Actions
+![Admin Actions](screenshots/admin-actions.png)
+## How SmartAttend Works
+
+1. **User Login:** Students, Faculty, and Admin log in using their credentials.
+2. **Session Creation:** Faculty creates an attendance session for their department.
+3. **QR Code Generation:** The system generates a unique QR code for the attendance session.
+4. **Student Verification:** Students scan the QR code and complete the required face and GPS verification.
+5. **Attendance Recording:** After successful verification, attendance is recorded in the database.
+6. **Attendance Monitoring:** Faculty and Admin can view attendance records, reports, and statistics.
