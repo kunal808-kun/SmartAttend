@@ -1,0 +1,369 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Session Created | SmartAttend</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #080f1e;
+            color: #f1f5f9;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: #0d172b;
+            border-bottom: 1px solid #1e2d48;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 23px;
+            font-weight: 700;
+            color: #60a5fa;
+        }
+
+        .logout {
+            color: #f87171;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 9px 16px;
+            border: 1px solid #7f303d;
+            border-radius: 8px;
+            transition: 0.2s;
+        }
+
+        .logout:hover {
+            background: #3b1823;
+        }
+
+        .main {
+            padding: 45px 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 750px;
+            background: #0d172b;
+            border: 1px solid #1e2d48;
+            border-radius: 18px;
+            padding: 38px;
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.2);
+        }
+
+        .success-icon {
+            width: 65px;
+            height: 65px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #123b35;
+            border: 1px solid #17634e;
+            color: #34d399;
+            border-radius: 18px;
+            font-size: 32px;
+            margin-bottom: 22px;
+        }
+
+        h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 27px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #94a3b8;
+            font-size: 14px;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .details {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .detail-card {
+            background: #101f36;
+            border: 1px solid #1e2d48;
+            border-radius: 11px;
+            padding: 18px;
+        }
+
+        .detail-label {
+            color: #94a3b8;
+            font-size: 12px;
+            margin-bottom: 9px;
+        }
+
+        .detail-value {
+            color: #f1f5f9;
+            font-size: 15px;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        .qr-section {
+            background: #101f36;
+            border: 1px solid #29436c;
+            border-radius: 14px;
+            padding: 27px;
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        .qr-section h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 19px;
+            margin-bottom: 9px;
+        }
+
+        .qr-description {
+            color: #94a3b8;
+            font-size: 13px;
+            margin-bottom: 22px;
+            line-height: 1.6;
+        }
+
+        .qr-image-wrapper {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            background: white;
+            padding: 13px;
+            border-radius: 12px;
+            max-width: 100%;
+        }
+
+        .qr-image {
+            display: block;
+            width: 250px;
+            max-width: 100%;
+            height: auto;
+        }
+
+        .session-code-box {
+            margin-top: 22px;
+            background: #172b4d;
+            border: 1px solid #29436c;
+            padding: 17px;
+            border-radius: 10px;
+        }
+
+        .session-code-label {
+            color: #94a3b8;
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+
+        .session-code {
+            color: #60a5fa;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 22px;
+            font-weight: 700;
+            overflow-wrap: anywhere;
+        }
+
+        .expiry {
+            margin-top: 22px;
+            padding: 15px;
+            background: #2b2416;
+            border: 1px solid #705322;
+            border-radius: 10px;
+            color: #fcd34d;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .expiry strong {
+            color: #fde68a;
+        }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 28px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            flex: 1;
+            min-width: 150px;
+            text-align: center;
+            text-decoration: none;
+            padding: 13px 18px;
+            border-radius: 9px;
+            font-size: 14px;
+            font-weight: 700;
+            transition: 0.2s;
+        }
+
+        .primary-btn {
+            background: #2563eb;
+            color: white;
+        }
+
+        .primary-btn:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+        }
+
+        .secondary-btn {
+            background: #172b4d;
+            border: 1px solid #29436c;
+            color: #bfdbfe;
+        }
+
+        .secondary-btn:hover {
+            background: #20385e;
+        }
+
+        @media (max-width: 550px) {
+            .navbar {
+                padding: 17px 20px;
+            }
+
+            .brand {
+                font-size: 20px;
+            }
+
+            .main {
+                padding: 25px 14px;
+            }
+
+            .container {
+                padding: 25px 18px;
+            }
+
+            h1 {
+                font-size: 23px;
+            }
+
+            .details {
+                grid-template-columns: 1fr;
+            }
+
+            .actions {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="brand">SmartAttend</div>
+    <a href="{% url 'logout' %}" class="logout">Logout</a>
+</header>
+
+<main class="main">
+
+    <div class="container">
+
+        <div class="success-icon">✓</div>
+
+        <h1>Attendance Session Created!</h1>
+
+        <p class="subtitle">
+            Your attendance session has been successfully created.
+            Share the QR code with students so they can mark their attendance.
+        </p>
+
+        <section class="details">
+
+            <div class="detail-card">
+                <div class="detail-label">Department</div>
+                <div class="detail-value">{{ session.department }}</div>
+            </div>
+
+            <div class="detail-card">
+                <div class="detail-label">Session Date</div>
+                <div class="detail-value">{{ session.session_date }}</div>
+            </div>
+
+            <div class="detail-card">
+                <div class="detail-label">Start Time</div>
+                <div class="detail-value">{{ session.start_time }}</div>
+            </div>
+
+            <div class="detail-card">
+                <div class="detail-label">QR Expiry Time</div>
+                <div class="detail-value">
+                    {{ session.expires_at|date:"M d, Y, g:i A" }}
+                </div>
+            </div>
+
+        </section>
+
+        <section class="qr-section">
+
+            <h2>Attendance QR Code</h2>
+
+            <p class="qr-description">
+                Students can scan this QR code using their mobile phones
+                to access the attendance marking page.
+            </p>
+
+            <div class="qr-image-wrapper">
+                <img
+                    src="data:image/png;base64,{{ qr_image }}"
+                    alt="Attendance QR Code"
+                    class="qr-image"
+                >
+            </div>
+
+            <div class="session-code-box">
+                <div class="session-code-label">Session Code</div>
+                <div class="session-code">{{ session.session_code }}</div>
+            </div>
+
+            <div class="expiry">
+                <strong>QR Code Expiry:</strong><br>
+                {{ session.expires_at|date:"d M Y, h:i A" }}
+            </div>
+
+        </section>
+
+        <div class="actions">
+
+            <a href="{% url 'dashboard' %}" class="btn primary-btn">
+                Back to Dashboard
+            </a>
+
+            <a href="{% url 'logout' %}" class="btn secondary-btn">
+                Logout
+            </a>
+
+        </div>
+
+    </div>
+
+</main>
+
+</body>
+</html>

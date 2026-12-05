@@ -1,0 +1,547 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit User | Smart Attendance</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #080f1e;
+            color: #f1f5f9;
+            min-height: 100vh;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 250px;
+            background: #0d172b;
+            border-right: 1px solid #1e2d48;
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+        }
+
+        .brand {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 23px;
+            font-weight: 700;
+            margin-bottom: 45px;
+            letter-spacing: -1px;
+        }
+
+        .brand span {
+            color: #3b82f6;
+        }
+
+        .menu-label {
+            color: #64748b;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            margin: 0 0 15px 12px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 14px;
+            margin-bottom: 7px;
+            color: #94a3b8;
+            text-decoration: none;
+            border-radius: 9px;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: #172b4d;
+            color: #60a5fa;
+        }
+
+        .nav-icon {
+            width: 20px;
+            text-align: center;
+            font-size: 17px;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+            padding-top: 25px;
+            border-top: 1px solid #1e2d48;
+        }
+
+        .logout {
+            color: #f87171;
+        }
+
+        .logout:hover {
+            background: #351d2a;
+            color: #fca5a5;
+        }
+
+        /* Main */
+        .main {
+            flex: 1;
+            min-width: 0;
+            padding: 38px;
+        }
+
+        .topbar {
+            margin-bottom: 30px;
+        }
+
+        .page-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 29px;
+            font-weight: 700;
+            letter-spacing: -0.8px;
+        }
+
+        .page-subtitle {
+            color: #94a3b8;
+            font-size: 14px;
+            margin-top: 7px;
+        }
+
+        /* Form card */
+        .form-card {
+            max-width: 850px;
+            background: #0d172b;
+            border: 1px solid #1e2d48;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .form-header {
+            padding: 25px 30px;
+            border-bottom: 1px solid #1e2d48;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .form-icon {
+            width: 48px;
+            height: 48px;
+            display: grid;
+            place-items: center;
+            background: #172f52;
+            border: 1px solid #294675;
+            border-radius: 12px;
+            color: #60a5fa;
+            font-size: 23px;
+        }
+
+        .form-header h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 18px;
+        }
+
+        .form-header p {
+            color: #64748b;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .form-body {
+            padding: 30px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 23px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .form-group label {
+            color: #cbd5e1;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 13px 14px;
+            background: #080f1e;
+            border: 1px solid #293b58;
+            border-radius: 8px;
+            color: #f1f5f9;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.13);
+        }
+
+        .form-group input::placeholder {
+            color: #64748b;
+        }
+
+        .form-group select option {
+            background: #0d172b;
+            color: #f1f5f9;
+        }
+
+        .form-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            padding-top: 28px;
+            margin-top: 28px;
+            border-top: 1px solid #1e2d48;
+        }
+
+        .btn {
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: 0.2s;
+            border: none;
+        }
+
+        .cancel-btn {
+            background: #172338;
+            border: 1px solid #293b58;
+            color: #cbd5e1;
+        }
+
+        .cancel-btn:hover {
+            background: #24344d;
+        }
+
+        .update-btn {
+            background: #2563eb;
+            color: white;
+        }
+
+        .update-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .info-note {
+            margin-top: 22px;
+            padding: 14px 16px;
+            background: #101f37;
+            border: 1px solid #1e3a5f;
+            border-radius: 8px;
+            color: #93c5fd;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .sidebar {
+                width: 210px;
+            }
+
+            .main {
+                padding: 25px;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 18px;
+                border-right: none;
+                border-bottom: 1px solid #1e2d48;
+            }
+
+            .brand {
+                margin-bottom: 20px;
+            }
+
+            .menu-label {
+                margin-top: 5px;
+            }
+
+            .sidebar nav {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 5px;
+            }
+
+            .nav-link {
+                margin: 0;
+                font-size: 12px;
+                padding: 10px;
+            }
+
+            .sidebar-bottom {
+                margin-top: 15px;
+                padding-top: 12px;
+            }
+
+            .main {
+                padding: 22px 15px;
+            }
+
+            .page-title {
+                font-size: 24px;
+            }
+
+            .form-body {
+                padding: 20px;
+            }
+
+            .form-header {
+                padding: 20px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+
+            .form-footer {
+                flex-direction: column-reverse;
+            }
+
+            .btn {
+                text-align: center;
+                width: 100%;
+            }
+        }
+        .alert {
+    padding: 12px 16px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    font-weight: 500;
+}
+
+.alert.success {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.alert.error {
+    background: #fee2e2;
+    color: #991b1b;
+}
+    </style>
+</head>
+
+<body>
+    {% if messages %}
+    {% for message in messages %}
+        <div class="alert {{ message.tags }}">
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endif %}
+<div class="layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="brand">Smart<span>Attend</span></div>
+
+        <p class="menu-label">ADMIN MENU</p>
+
+        <nav>
+            <a href="{% url 'dashboard' %}" class="nav-link">
+                <span class="nav-icon">⌂</span>
+                Dashboard
+            </a>
+
+            <a href="{% url 'manage_users' %}" class="nav-link active">
+                <span class="nav-icon">♙</span>
+                Manage Users
+            </a>
+
+            <a href="{% url 'admin_attendance' %}" class="nav-link">
+                <span class="nav-icon">▤</span>
+                Attendance
+            </a>
+
+            <a href="{% url 'department_report' %}" class="nav-link">
+                <span class="nav-icon">▥</span>
+                Department Report
+            </a>
+
+            <a href="{% url 'student_report' %}" class="nav-link">
+                <span class="nav-icon">▧</span>
+                Student Report
+            </a>
+
+            <a href="{% url 'attendance_chart' %}" class="nav-link">
+                <span class="nav-icon">▨</span>
+                Attendance Chart
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="{% url 'logout' %}" class="nav-link logout">
+                <span class="nav-icon">⇥</span>
+                Logout
+            </a>
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+
+        <div class="topbar">
+            <h1 class="page-title">Edit User Details</h1>
+            <p class="page-subtitle">
+                Update account information, role and department details.
+            </p>
+        </div>
+
+        <section class="form-card">
+
+            <div class="form-header">
+                <div class="form-icon">♙</div>
+
+                <div>
+                    <h3>User Information</h3>
+                    <p>Modify the details below and save your changes.</p>
+                </div>
+            </div>
+
+            <div class="form-body">
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="username">Username</label>
+                            <input
+                                type="text"
+                                id="username"
+                                name="username"
+                                value="{{ edit_user.username }}"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                value="{{ edit_user.email }}"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="role">User Role</label>
+                            <select id="role" name="role">
+                                <option value="STUDENT" {% if edit_profile.role == 'STUDENT' %}selected{% endif %}>
+                                    Student
+                                </option>
+
+                                <option value="FACULTY" {% if edit_profile.role == 'FACULTY' %}selected{% endif %}>
+                                    Faculty
+                                </option>
+
+                                <option value="ADMIN" {% if edit_profile.role == 'ADMIN' %}selected{% endif %}>
+                                    Admin
+                                </option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="department">Department</label>
+                            <input
+                                type="text"
+                                id="department"
+                                name="department"
+                                value="{{ edit_profile.department }}"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="roll_number">Roll Number</label>
+                            <input
+                                type="text"
+                                id="roll_number"
+                                name="roll_number"
+                                value="{{ edit_profile.roll_number }}"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="employee_id">Employee ID</label>
+                            <input
+                                type="text"
+                                id="employee_id"
+                                name="employee_id"
+                                value="{{ edit_profile.employee_id }}"
+                            >
+                        </div>
+
+                    </div>
+
+                    <div class="info-note">
+                        <strong>Note:</strong> Make sure the role and department are correct before updating the user account.
+                    </div>
+
+                    <div class="form-footer">
+
+                        <a href="{% url 'manage_users' %}" class="btn cancel-btn">
+                            Cancel
+                        </a>
+
+                        <button type="submit" class="btn update-btn">
+                            Update User →
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,628 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty Dashboard | SmartAttend</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #080f1e;
+            color: #e8eefc;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 255px;
+            background: #0d172b;
+            border-right: 1px solid #1d2b43;
+            padding: 30px 21px;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+        }
+
+        .brand {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: -1px;
+            margin-bottom: 55px;
+            color: #f8fafc;
+        }
+
+        .brand span:last-child {
+            color: #60a5fa;
+        }
+
+        .brand-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 35px;
+            height: 35px;
+            margin-right: 8px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #2563eb, #38bdf8);
+            color: white;
+            font-size: 18px;
+        }
+
+        .menu-label {
+            color: #71819c;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin: 0 0 15px 10px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 14px 15px;
+            margin-bottom: 9px;
+            color: #9eacc2;
+            text-decoration: none;
+            border-radius: 10px;
+            font-size: 14px;
+            transition: 0.25s;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: #1b3d70;
+            color: white;
+        }
+
+        .nav-icon {
+            font-size: 17px;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+        }
+
+        .logout {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 13px 15px;
+            background: #211c2c;
+            border: 1px solid #3b293d;
+            border-radius: 10px;
+            color: #fca5a5;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.25s;
+        }
+
+        .logout:hover {
+            background: #38202c;
+        }
+
+        /* MAIN */
+
+        .main {
+            flex: 1;
+            min-width: 0;
+            padding: 35px 42px;
+            background:
+                radial-gradient(ellipse at 85% 0%, rgba(37, 99, 235, 0.10), transparent 35%),
+                #080f1e;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .topbar h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 28px;
+            letter-spacing: -0.7px;
+        }
+
+        .topbar p {
+            color: #8291a9;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        .role {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #142746;
+            border: 1px solid #29466d;
+            color: #93c5fd;
+            padding: 9px 15px;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .role-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #38bdf8;
+            box-shadow: 0 0 10px #38bdf8;
+        }
+
+        /* WELCOME */
+
+        .welcome {
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 25px;
+            background: linear-gradient(115deg, #142e55, #164b85 65%, #1766a8);
+            border: 1px solid #285b91;
+            border-radius: 18px;
+            padding: 34px 36px;
+            margin-bottom: 32px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.18);
+        }
+
+        .welcome::before {
+            content: "";
+            position: absolute;
+            width: 270px;
+            height: 270px;
+            border: 1px solid rgba(255,255,255,0.10);
+            border-radius: 50%;
+            right: 65px;
+            top: -160px;
+        }
+
+        .welcome-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .welcome-tag {
+            display: inline-block;
+            color: #bfdbfe;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.8px;
+            margin-bottom: 12px;
+        }
+
+        .welcome h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 27px;
+            margin-bottom: 10px;
+            color: white;
+        }
+
+        .welcome p {
+            color: #c6dcf7;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .department {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 8px 13px;
+            border-radius: 8px;
+            background: rgba(255,255,255,0.10);
+            border: 1px solid rgba(255,255,255,0.15);
+            color: #e0efff;
+            font-size: 12px;
+        }
+
+        .welcome-symbol {
+            position: relative;
+            z-index: 1;
+            width: 105px;
+            height: 105px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 28px;
+            background: rgba(255,255,255,0.10);
+            border: 1px solid rgba(255,255,255,0.18);
+            font-size: 48px;
+            transform: rotate(5deg);
+        }
+
+        /* SECTION */
+
+        .section-header {
+            margin-bottom: 20px;
+        }
+
+        .section-header h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 20px;
+            color: #f1f5f9;
+        }
+
+        .section-header p {
+            color: #8291a9;
+            font-size: 13px;
+            margin-top: 7px;
+        }
+
+        .section-label {
+            color: #8797b0;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.7px;
+            margin-bottom: 15px;
+        }
+
+        /* ACTION CARDS */
+
+        .actions {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 19px;
+        }
+
+        .action-card {
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            min-height: 265px;
+            background: linear-gradient(145deg, #142239, #101a2c);
+            border: 1px solid #263952;
+            border-radius: 16px;
+            padding: 25px;
+            transition: 0.25s;
+        }
+
+        .action-card:hover {
+            transform: translateY(-5px);
+            border-color: #3972ad;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        .action-icon {
+            width: 51px;
+            height: 51px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 14px;
+            font-size: 24px;
+            margin-bottom: 23px;
+        }
+
+        .icon-blue {
+            background: #19365e;
+            color: #60a5fa;
+        }
+
+        .icon-purple {
+            background: #30244c;
+            color: #c4b5fd;
+        }
+
+        .icon-green {
+            background: #12372f;
+            color: #4ade80;
+        }
+
+        .action-card h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 17px;
+            color: #f1f5f9;
+            margin-bottom: 10px;
+        }
+
+        .action-card p {
+            color: #8d9cb2;
+            font-size: 12px;
+            line-height: 1.7;
+            margin-bottom: 23px;
+        }
+
+        .action-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            margin-top: auto;
+            padding: 11px 16px;
+            border-radius: 8px;
+            background: linear-gradient(110deg, #2563eb, #1684d8);
+            color: white;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 700;
+            transition: 0.25s;
+        }
+
+        .action-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 18px rgba(37,99,235,0.3);
+        }
+
+        .secondary-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 12px;
+            color: #93c5fd;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .secondary-link:hover {
+            color: white;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 1050px) {
+            .sidebar {
+                width: 220px;
+            }
+
+            .main {
+                padding: 28px 23px;
+            }
+
+            .actions {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 650px) {
+            .layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 19px;
+                border-right: none;
+                border-bottom: 1px solid #22334c;
+            }
+
+            .brand {
+                margin-bottom: 22px;
+            }
+
+            .menu-label {
+                margin-bottom: 10px;
+            }
+
+            .nav-link {
+                display: inline-flex;
+                padding: 10px 12px;
+                margin: 0 5px 5px 0;
+            }
+
+            .sidebar-bottom {
+                margin-top: 12px;
+            }
+
+            .logout {
+                display: inline-flex;
+                padding: 10px 14px;
+            }
+
+            .main {
+                padding: 22px 15px;
+            }
+
+            .topbar {
+                align-items: flex-start;
+                flex-direction: column;
+                margin-bottom: 22px;
+            }
+
+            .topbar h1 {
+                font-size: 23px;
+            }
+
+            .role {
+                font-size: 9px;
+            }
+
+            .welcome {
+                padding: 24px 21px;
+            }
+
+            .welcome h2 {
+                font-size: 21px;
+            }
+
+            .welcome-symbol {
+                width: 65px;
+                height: 65px;
+                font-size: 30px;
+                border-radius: 18px;
+            }
+
+            .actions {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+
+            .action-card {
+                min-height: 235px;
+                padding: 22px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .welcome-symbol {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <span class="brand-icon">✓</span>Smart<span>Attend</span>
+        </div>
+
+        <p class="menu-label">FACULTY MENU</p>
+
+        <a href="{% url 'dashboard' %}" class="nav-link active">
+            <span class="nav-icon">▦</span>
+            Dashboard
+        </a>
+
+        <a href="{% url 'mark_attendance' %}" class="nav-link">
+            <span class="nav-icon">✓</span>
+            Manual Attendance
+        </a>
+
+        <a href="{% url 'create_session' %}" class="nav-link">
+            <span class="nav-icon">▣</span>
+            Create QR Session
+        </a>
+
+        <a href="{% url 'faculty_attendance' %}" class="nav-link">
+            <span class="nav-icon">▤</span>
+            Attendance History
+        </a>
+
+        <a href="{% url 'faculty_sessions' %}" class="nav-link">
+            <span class="nav-icon">◷</span>
+            Manage Sessions
+        </a>
+
+        <div class="sidebar-bottom">
+            <a href="{% url 'logout' %}" class="logout">
+                <span>↪</span>
+                Logout
+            </a>
+        </div>
+
+    </aside>
+
+    <main class="main">
+
+        <div class="topbar">
+            <div>
+                <h1>Faculty Dashboard</h1>
+                <p>Manage your classes and attendance activities</p>
+            </div>
+
+            <span class="role">
+                <span class="role-dot"></span>
+                FACULTY PORTAL
+            </span>
+        </div>
+
+        <div class="welcome">
+
+            <div class="welcome-content">
+                <span class="welcome-tag">FACULTY WORKSPACE</span>
+
+                <h2>Welcome back, {{ request.user.username }}!</h2>
+
+                <p>Manage student attendance, create QR sessions and review attendance records from one place.</p>
+
+                <span class="department">
+                    ✦ Department: {{ user_profile.department }}
+                </span>
+            </div>
+
+            <div class="welcome-symbol">👨‍🏫</div>
+
+        </div>
+
+        <p class="section-label">QUICK ACTIONS</p>
+
+        <div class="section-header">
+            <h2>Attendance Management</h2>
+            <p>Choose an action to manage your attendance activities.</p>
+        </div>
+
+        <div class="actions">
+
+            <div class="action-card">
+
+                <div class="action-icon icon-blue">✓</div>
+
+                <h3>Manual Attendance</h3>
+
+                <p>Manage student attendance records through the manual attendance system.</p>
+
+                <a href="{% url 'mark_attendance' %}" class="action-link">
+                    Mark Attendance <span>→</span>
+                </a>
+
+            </div>
+
+            <div class="action-card">
+
+                <div class="action-icon icon-purple">▣</div>
+
+                <h3>QR Attendance</h3>
+
+                <p>Create QR code sessions so students can conveniently mark attendance using their devices.</p>
+
+                <a href="{% url 'create_session' %}" class="action-link">
+                    Create QR Session <span>→</span>
+                </a>
+
+            </div>
+
+            <div class="action-card">
+
+                <div class="action-icon icon-green">▤</div>
+
+                <h3>Attendance History</h3>
+
+                <p>Review student attendance records and access your attendance history.</p>
+
+                <a href="{% url 'faculty_attendance' %}" class="action-link">
+                    View History <span>→</span>
+                </a>
+
+                <a href="{% url 'faculty_sessions' %}" class="secondary-link">
+                    Manage Attendance Sessions →
+                </a>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,357 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartAttend | Registration</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: 'DM Sans', sans-serif;
+            background: #080f1e;
+            color: #f1f5f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 35px 18px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1050px;
+            min-height: 650px;
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            background: #0d172b;
+            border: 1px solid #1e2d48;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.4);
+        }
+
+        .brand-section {
+            padding: 55px 45px;
+            background: linear-gradient(145deg, #1246a0, #1765d8 55%, #173b80);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .brand-section::before {
+            content: "";
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 50%;
+            right: -120px;
+            top: 100px;
+        }
+
+        .brand-section::after {
+            content: "";
+            position: absolute;
+            width: 220px;
+            height: 220px;
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 50%;
+            right: -80px;
+            top: 140px;
+        }
+
+        .brand {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 25px;
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+        }
+
+        .brand span {
+            color: #bfdbfe;
+        }
+
+        .brand-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .brand-content h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 38px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .brand-content p {
+            color: #dbeafe;
+            line-height: 1.8;
+            font-size: 15px;
+            max-width: 340px;
+        }
+
+        .brand-footer {
+            position: relative;
+            z-index: 1;
+            color: #bfdbfe;
+            font-size: 12px;
+        }
+
+        .form-section {
+            padding: 55px 55px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .form-heading {
+            margin-bottom: 30px;
+        }
+
+        .form-heading .tag {
+            display: inline-block;
+            color: #60a5fa;
+            background: rgba(37, 99, 235, 0.12);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 17px;
+        }
+
+        .form-heading h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 30px;
+            margin-bottom: 9px;
+        }
+
+        .form-heading p {
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        form p {
+            margin-bottom: 19px;
+        }
+
+        form label {
+            display: block;
+            color: #cbd5e1;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        form input,
+        form select,
+        form textarea {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #293952;
+            border-radius: 10px;
+            background: #111f35;
+            color: #f1f5f9;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            outline: none;
+            transition: 0.2s ease;
+        }
+
+        form input:focus,
+        form select:focus,
+        form textarea:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.13);
+        }
+
+        form select option {
+            background: #111f35;
+            color: #f1f5f9;
+        }
+
+        form ul {
+            color: #94a3b8;
+            font-size: 12px;
+            padding-left: 20px;
+            margin-top: 7px;
+            line-height: 1.7;
+        }
+
+        .helptext {
+            display: block;
+            color: #64748b;
+            font-size: 11px;
+            margin-top: 7px;
+            line-height: 1.5;
+        }
+
+        .errorlist {
+            color: #fca5a5;
+            font-size: 12px;
+            list-style: none;
+            margin: 6px 0;
+        }
+
+        .register-btn {
+            width: 100%;
+            padding: 14px;
+            margin-top: 8px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(100deg, #2563eb, #3b82f6);
+            color: white;
+            font-size: 15px;
+            font-weight: 700;
+            font-family: 'DM Sans', sans-serif;
+            cursor: pointer;
+            transition: 0.25s ease;
+        }
+
+        .register-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 9px 25px rgba(37, 99, 235, 0.3);
+        }
+
+        .bottom-text {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 13px;
+            margin-top: 24px;
+        }
+
+        .bottom-text a {
+            color: #60a5fa;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .bottom-text a:hover {
+            color: #93c5fd;
+        }
+
+        @media (max-width: 800px) {
+            .container {
+                max-width: 520px;
+                grid-template-columns: 1fr;
+            }
+
+            .brand-section {
+                min-height: 230px;
+                padding: 30px;
+            }
+
+            .brand-content {
+                margin-top: 40px;
+            }
+
+            .brand-content h1 {
+                font-size: 29px;
+            }
+
+            .brand-footer {
+                margin-top: 35px;
+            }
+
+            .form-section {
+                padding: 38px 30px;
+            }
+        }
+
+        @media (max-width: 450px) {
+            .form-section {
+                padding: 30px 22px;
+            }
+
+            .form-heading h2 {
+                font-size: 26px;
+            }
+        }
+        .alert {
+    padding: 12px 16px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.alert.success {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.alert.error {
+    background: #fee2e2;
+    color: #991b1b;
+}
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="brand-section">
+            <div class="brand">Smart<span>Attend</span></div>
+
+            <div class="brand-content">
+                <h1>Start your smart attendance journey.</h1>
+                <p>
+                    Create your account and access a smarter,
+                    faster and more reliable attendance management system.
+                </p>
+            </div>
+
+            <div class="brand-footer">
+                SmartAttend &copy; 2026. All rights reserved.
+            </div>
+        </div>
+
+        <div class="form-section">
+
+            <div class="form-heading">
+                <span class="tag">GET STARTED</span>
+                <h2>Create Account</h2>
+                <p>Enter your details to register with SmartAttend.</p>
+            </div>
+            {% if messages %}
+    {% for message in messages %}
+        <div class="alert {{ message.tags }}">
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endif %}
+
+            <form method="post">
+                {% csrf_token %}
+
+                {{ form.as_p }}
+
+                <button type="submit" class="register-btn">
+                    Create Account →
+                </button>
+            </form>
+
+            <div class="bottom-text">
+                Already have an account?
+                <a href="{% url 'login' %}">Sign in</a>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

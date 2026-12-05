@@ -1,0 +1,410 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartAttend | Create Session</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #080f1e;
+            color: #f1f5f9;
+            font-family: 'DM Sans', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px 18px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1000px;
+            display: grid;
+            grid-template-columns: 0.85fr 1.15fr;
+            background: #0d172b;
+            border: 1px solid #1e2d48;
+            border-radius: 22px;
+            overflow: hidden;
+            box-shadow: 0 25px 65px rgba(0, 0, 0, 0.35);
+        }
+
+        .intro {
+            padding: 50px 38px;
+            background: linear-gradient(145deg, #1246a0, #1765d8 60%, #173b80);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .brand {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .brand span {
+            color: #bfdbfe;
+        }
+
+        .intro-content {
+            position: relative;
+            z-index: 1;
+            margin: 60px 0;
+        }
+
+        .intro-content h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 35px;
+            line-height: 1.2;
+            margin-bottom: 18px;
+        }
+
+        .intro-content p {
+            color: #dbeafe;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .intro-footer {
+            color: #bfdbfe;
+            font-size: 12px;
+        }
+
+        .circle {
+            position: absolute;
+            width: 270px;
+            height: 270px;
+            border: 1px solid rgba(255,255,255,0.13);
+            border-radius: 50%;
+            right: -120px;
+            top: 25%;
+        }
+
+        .circle.two {
+            width: 190px;
+            height: 190px;
+            right: -80px;
+            top: 31%;
+        }
+
+        .form-section {
+            padding: 50px 48px;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            background: rgba(37, 99, 235, 0.12);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            color: #60a5fa;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 17px;
+        }
+
+        h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 29px;
+            margin-bottom: 9px;
+        }
+
+        .subtitle {
+            color: #94a3b8;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        form p {
+            margin-bottom: 20px;
+        }
+
+        form label {
+            display: block;
+            color: #cbd5e1;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        form input,
+        form select,
+        form textarea {
+            width: 100%;
+            padding: 13px 14px;
+            background: #111f35;
+            color: #f1f5f9;
+            border: 1px solid #293952;
+            border-radius: 9px;
+            outline: none;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        form input:focus,
+        form select:focus,
+        form textarea:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.13);
+        }
+
+        form select option {
+            background: #111f35;
+        }
+
+        form ul {
+            color: #94a3b8;
+            font-size: 12px;
+            padding-left: 20px;
+            margin-top: 7px;
+            line-height: 1.7;
+        }
+
+        .helptext {
+            display: block;
+            color: #64748b;
+            font-size: 11px;
+            margin-top: 7px;
+        }
+
+        .errorlist {
+            color: #fca5a5;
+            font-size: 12px;
+            list-style: none;
+            margin: 6px 0;
+        }
+
+        .create-btn {
+            width: 100%;
+            padding: 14px;
+            margin-top: 8px;
+            border: none;
+            border-radius: 9px;
+            background: linear-gradient(100deg, #2563eb, #3b82f6);
+            color: white;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .create-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 9px 25px rgba(37, 99, 235, 0.3);
+        }
+
+        .create-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .location-status {
+            color: #60a5fa;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 18px;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 23px;
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 13px;
+            transition: 0.2s;
+        }
+
+        .back-link:hover {
+            color: #60a5fa;
+        }
+
+        .alert {
+            padding: 12px 16px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .alert.success {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .alert.error {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        @media (max-width: 750px) {
+            .container {
+                max-width: 520px;
+                grid-template-columns: 1fr;
+            }
+
+            .intro {
+                padding: 28px;
+            }
+
+            .intro-content {
+                margin: 35px 0;
+            }
+
+            .intro-content h1 {
+                font-size: 29px;
+            }
+
+            .form-section {
+                padding: 35px 28px;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .form-section {
+                padding: 30px 20px;
+            }
+
+            h2 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <section class="intro">
+            <div class="brand">Smart<span>Attend</span></div>
+
+            <div class="circle"></div>
+            <div class="circle two"></div>
+
+            <div class="intro-content">
+                <h1>Start a new attendance session.</h1>
+                <p>
+                    Create a session for your department and let students
+                    mark their attendance through the SmartAttend system.
+                </p>
+            </div>
+
+            <div class="intro-footer">
+                SmartAttend &copy; 2026. All rights reserved.
+            </div>
+        </section>
+
+        <section class="form-section">
+
+            <span class="tag">FACULTY PORTAL</span>
+
+            <h2>Create Session</h2>
+
+            <p class="subtitle">
+                Enter the session details below to start a new attendance session.
+            </p>
+
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert {{ message.tags }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <form method="POST" id="session-form">
+                {% csrf_token %}
+
+                <input type="hidden" name="latitude" id="latitude">
+                <input type="hidden" name="longitude" id="longitude">
+
+                <p id="location-status" class="location-status">
+                    Your classroom location will be captured when you create the session.
+                </p>
+
+                {{ form.as_p }}
+
+                <button type="submit" class="create-btn" id="create-btn">
+                    Create Attendance Session →
+                </button>
+            </form>
+
+            <a href="{% url 'dashboard' %}" class="back-link">
+                ← Back to Dashboard
+            </a>
+
+        </section>
+
+    </div>
+
+    <script>
+        const form = document.getElementById('session-form');
+        const statusText = document.getElementById('location-status');
+        const createBtn = document.getElementById('create-btn');
+
+        form.addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            if (!navigator.geolocation) {
+                statusText.textContent =
+                    'Geolocation is not supported by your browser.';
+                return;
+            }
+
+            statusText.textContent = 'Getting classroom location...';
+            createBtn.disabled = true;
+
+            navigator.geolocation.getCurrentPosition(
+                function(position) {
+                    document.getElementById('latitude').value =
+                        position.coords.latitude;
+
+                    document.getElementById('longitude').value =
+                        position.coords.longitude;
+
+                    statusText.textContent =
+                        'Location captured successfully! Creating session...';
+
+                    form.submit();
+                },
+
+                function(error) {
+                    if (error.code === error.PERMISSION_DENIED) {
+                        statusText.textContent =
+                            'Location permission denied. Please allow location access.';
+                    } else {
+                        statusText.textContent =
+                            'Unable to get location. Please try again.';
+                    }
+
+                    createBtn.disabled = false;
+                },
+
+                {
+                    enableHighAccuracy: true,
+                    timeout: 15000,
+                    maximumAge: 0
+                }
+            );
+        });
+    </script>
+
+</body>
+</html>

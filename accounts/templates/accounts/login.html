@@ -1,0 +1,515 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | SmartAttend</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+            font-family: 'DM Sans', sans-serif;
+            color: #e8eefc;
+            background:
+                radial-gradient(circle at 15% 20%, rgba(37,99,235,0.19), transparent 30%),
+                radial-gradient(circle at 85% 80%, rgba(14,165,233,0.13), transparent 30%),
+                #080f1e;
+        }
+
+        .login-wrapper {
+            width: 100%;
+            max-width: 1020px;
+            min-height: 590px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            overflow: hidden;
+            border: 1px solid #253751;
+            border-radius: 22px;
+            background: #101b2e;
+            box-shadow: 0 25px 80px rgba(0,0,0,0.35);
+        }
+
+        /* LEFT PANEL */
+
+        .brand-panel {
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 45px;
+            background: linear-gradient(145deg, #123568, #164b85 60%, #0879ad);
+        }
+
+        .brand-panel::before {
+            content: "";
+            position: absolute;
+            width: 330px;
+            height: 330px;
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 50%;
+            right: -140px;
+            top: -100px;
+        }
+
+        .brand-panel::after {
+            content: "";
+            position: absolute;
+            width: 230px;
+            height: 230px;
+            border: 1px solid rgba(255,255,255,0.10);
+            border-radius: 50%;
+            right: -65px;
+            bottom: -100px;
+        }
+
+        .brand {
+            position: relative;
+            z-index: 1;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 25px;
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+
+        .brand-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 37px;
+            height: 37px;
+            margin-right: 9px;
+            border-radius: 11px;
+            background: rgba(255,255,255,0.16);
+            border: 1px solid rgba(255,255,255,0.25);
+        }
+
+        .brand-content {
+            position: relative;
+            z-index: 1;
+            margin: auto 0;
+        }
+
+        .brand-content .tag {
+            color: #bfdbfe;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        .brand-content h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 36px;
+            line-height: 1.25;
+            margin-bottom: 18px;
+        }
+
+        .brand-content p {
+            color: #d0e3fa;
+            font-size: 14px;
+            line-height: 1.9;
+            max-width: 360px;
+        }
+
+        .feature-list {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            gap: 13px;
+            margin-top: 35px;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #e0efff;
+            font-size: 13px;
+        }
+
+        .feature-icon {
+            width: 27px;
+            height: 27px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            background: rgba(255,255,255,0.13);
+            color: white;
+        }
+
+        .copyright {
+            position: relative;
+            z-index: 1;
+            color: #b9d2ee;
+            font-size: 11px;
+        }
+
+        /* RIGHT PANEL */
+
+        .form-panel {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 45px;
+        }
+
+        .form-content {
+            width: 100%;
+            max-width: 350px;
+        }
+
+        .form-heading {
+            margin-bottom: 32px;
+        }
+
+        .form-heading h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 28px;
+            color: #f8fafc;
+            margin-bottom: 9px;
+        }
+
+        .form-heading p {
+            color: #8d9cb2;
+            font-size: 13px;
+        }
+
+        .error-message {
+            background: rgba(239,68,68,0.10);
+            border: 1px solid rgba(248,113,113,0.35);
+            color: #fca5a5;
+            padding: 12px 14px;
+            border-radius: 9px;
+            font-size: 12px;
+            margin-bottom: 22px;
+            line-height: 1.5;
+        }
+
+        .form-group {
+            margin-bottom: 21px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #cbd5e1;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 9px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper input {
+            width: 100%;
+            height: 49px;
+            padding: 0 43px 0 15px;
+            background: #0c1729;
+            border: 1px solid #2a3b55;
+            border-radius: 9px;
+            color: white;
+            outline: none;
+            font-family: inherit;
+            font-size: 13px;
+            transition: 0.25s;
+        }
+
+        .input-wrapper input::placeholder {
+            color: #64748b;
+        }
+
+        .input-wrapper input:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59,130,246,0.13);
+        }
+
+        .input-icon {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #7186a4;
+            font-size: 17px;
+            pointer-events: none;
+        }
+
+        .show-password {
+            position: absolute;
+            right: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: transparent;
+            color: #8da2bd;
+            cursor: pointer;
+            font-size: 12px;
+            font-family: inherit;
+            padding: 5px;
+        }
+
+        .show-password:hover {
+            color: #60a5fa;
+        }
+
+        .login-button {
+            width: 100%;
+            height: 49px;
+            margin-top: 7px;
+            border: none;
+            border-radius: 9px;
+            background: linear-gradient(110deg, #2563eb, #1684d8);
+            color: white;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 7px 20px rgba(37,99,235,0.22);
+            transition: 0.25s;
+        }
+
+        .login-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(37,99,235,0.35);
+        }
+
+        .bottom-text {
+            text-align: center;
+            margin-top: 27px;
+            color: #71819a;
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        @media (max-width: 750px) {
+            .login-wrapper {
+                max-width: 480px;
+                grid-template-columns: 1fr;
+            }
+
+            .brand-panel {
+                min-height: 250px;
+                padding: 28px;
+            }
+
+            .brand-content {
+                margin: 35px 0 10px;
+            }
+
+            .brand-content h1 {
+                font-size: 27px;
+            }
+
+            .brand-content p {
+                font-size: 12px;
+            }
+
+            .feature-list {
+                display: none;
+            }
+
+            .copyright {
+                display: none;
+            }
+
+            .form-panel {
+                padding: 35px 27px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            body {
+                padding: 12px;
+            }
+
+            .brand-panel {
+                padding: 23px;
+            }
+
+            .form-panel {
+                padding: 30px 20px;
+            }
+        }
+        .alert {
+    padding: 12px 16px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.alert.success {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.alert.error {
+    background: #fee2e2;
+    color: #991b1b;
+}
+    </style>
+</head>
+
+<body>
+
+<div class="login-wrapper">
+
+    <div class="brand-panel">
+
+        <div class="brand">
+            <span class="brand-icon">✓</span>SmartAttend
+        </div>
+
+        <div class="brand-content">
+
+            <p class="tag">SMART ATTENDANCE PLATFORM</p>
+
+            <h1>Attendance management, made smarter.</h1>
+
+            <p>
+                A smarter way to manage student attendance.
+                Access your dashboard, track attendance and
+                manage academic activities in one place.
+            </p>
+
+            <div class="feature-list">
+
+                <div class="feature">
+                    <span class="feature-icon">✓</span>
+                    Secure role-based access
+                </div>
+
+                <div class="feature">
+                    <span class="feature-icon">▣</span>
+                    QR-based attendance
+                </div>
+
+                <div class="feature">
+                    <span class="feature-icon">▥</span>
+                    Attendance monitoring and reports
+                </div>
+
+            </div>
+
+        </div>
+
+        <p class="copyright">© SmartAttend | Smart Attendance System</p>
+
+    </div>
+
+    <div class="form-panel">
+
+        <div class="form-content">
+
+            <div class="form-heading">
+                <h2>Welcome back</h2>
+                <p>Enter your credentials to access your account.</p>
+            </div>
+
+            {% if error %}
+            <div class="error-message">
+                {{ error }}
+            </div>
+            {% endif %}
+            {% if messages %}
+    {% for message in messages %}
+        <div class="alert {{ message.tags }}">
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endif %}
+
+            <form method="post">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label for="username">Username</label>
+
+                    <div class="input-wrapper">
+                        <input
+                            type="text"
+                            id="username"
+                            name="username"
+                            placeholder="Enter your username"
+                            autocomplete="username"
+                            required
+                        >
+                        <span class="input-icon">♙</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+
+                    <div class="input-wrapper">
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="show-password"
+                            id="togglePassword"
+                            aria-label="Show password"
+                        >
+                            Show
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" class="login-button">
+                    Sign In →
+                </button>
+
+            </form>
+
+            <p class="bottom-text">
+                Secure access to your Smart Attendance workspace.
+                <br>
+                Please use your registered account credentials.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    const passwordInput = document.getElementById("password");
+    const toggleButton = document.getElementById("togglePassword");
+
+    toggleButton.addEventListener("click", function () {
+        if (passwordInput.type === "password") {
+            passwordInput.type = "text";
+            toggleButton.textContent = "Hide";
+            toggleButton.setAttribute("aria-label", "Hide password");
+        } else {
+            passwordInput.type = "password";
+            toggleButton.textContent = "Show";
+            toggleButton.setAttribute("aria-label", "Show password");
+        }
+    });
+</script>
+
+</body>
+</html>

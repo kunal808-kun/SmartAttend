@@ -1,0 +1,260 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard | SmartAttend</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+    --bg:#080f1e;
+    --sidebar:#0d172b;
+    --panel:#111f35;
+    --panel2:#142641;
+    --border:#263a56;
+    --text:#edf4ff;
+    --muted:#91a2ba;
+    --blue:#60a5fa;
+    --accent:#2563eb;
+}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text)}
+.layout{display:flex;min-height:100vh}
+.sidebar{
+    width:250px;background:var(--sidebar);border-right:1px solid var(--border);
+    padding:27px 19px;display:flex;flex-direction:column;flex-shrink:0
+}
+.brand{font:700 24px 'Space Grotesk';margin:4px 0 48px;color:white;letter-spacing:-1px}
+.brand-icon{
+    display:inline-grid;place-items:center;width:36px;height:36px;
+    border-radius:11px;background:linear-gradient(135deg,#2563eb,#38bdf8);
+    margin-right:8px;color:white
+}
+.brand span:last-child{color:var(--blue)}
+.menu-label{font-size:10px;letter-spacing:2px;font-weight:700;color:#71839d;margin:0 0 13px 10px}
+.nav-link{
+    display:flex;align-items:center;gap:13px;padding:13px 14px;margin-bottom:7px;
+    text-decoration:none;color:#a6b5ca;border-radius:10px;font-size:13px;
+    transition:.2s;border:1px solid transparent
+}
+.nav-link:hover{background:#172943;color:white}
+.nav-link.active{background:#1b3c70;color:white;border-color:#315c9b}
+.nav-icon{font-size:18px;width:22px;text-align:center}
+.sidebar-bottom{margin-top:auto}
+.logout{
+    display:flex;gap:12px;align-items:center;padding:13px 14px;
+    border:1px solid #513342;border-radius:10px;color:#fda4af;
+    text-decoration:none;font-size:13px;background:#211c2c
+}
+.logout:hover{background:#38202c}
+.main{
+    flex:1;min-width:0;padding:35px 42px;
+    background:radial-gradient(ellipse at 85% 0%,rgba(37,99,235,.12),transparent 35%),var(--bg)
+}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:30px}
+.topbar h1{font:700 29px 'Space Grotesk';letter-spacing:-.8px}
+.topbar p{font-size:13px;color:var(--muted);margin-top:7px}
+.role{
+    display:inline-flex;align-items:center;gap:9px;padding:9px 15px;
+    border-radius:30px;background:#142746;border:1px solid #29466d;
+    color:#93c5fd;font-size:10px;font-weight:700;letter-spacing:1px
+}
+.role-dot{height:7px;width:7px;border-radius:50%;background:#38bdf8;box-shadow:0 0 10px #38bdf8}
+.welcome{
+    position:relative;overflow:hidden;display:flex;justify-content:space-between;
+    align-items:center;gap:25px;padding:35px;border-radius:19px;margin-bottom:32px;
+    background:linear-gradient(115deg,#142e55,#164b85 65%,#1766a8);
+    border:1px solid #285b91;box-shadow:0 16px 40px rgba(0,0,0,.2)
+}
+.welcome:after{
+    content:"";position:absolute;width:280px;height:280px;border:1px solid #ffffff20;
+    border-radius:50%;right:70px;top:-175px;box-shadow:0 0 0 35px #ffffff08,0 0 0 70px #ffffff05
+}
+.welcome-content{position:relative;z-index:1}
+.welcome-tag{font-size:10px;font-weight:700;letter-spacing:2px;color:#bfdbfe}
+.welcome h2{font:700 28px 'Space Grotesk';margin:13px 0 10px;color:white}
+.welcome p{font-size:13px;line-height:1.8;color:#c6dcf7;max-width:570px}
+.meta-row{display:flex;flex-wrap:wrap;gap:9px;margin-top:17px}
+.department{
+    display:inline-block;padding:8px 12px;border-radius:8px;
+    background:#ffffff16;border:1px solid #ffffff30;color:#e0efff;font-size:11px
+}
+.welcome-symbol{
+    position:relative;z-index:1;width:105px;height:105px;flex-shrink:0;
+    display:grid;place-items:center;border-radius:27px;
+    background:#ffffff18;border:1px solid #ffffff35;font-size:47px;transform:rotate(4deg)
+}
+.section-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
+.section-label{font-size:11px;font-weight:700;letter-spacing:1.7px;color:#91a4bf}
+.section-note{font-size:11px;color:#71839d}
+.info-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px;margin-bottom:32px}
+.info-card{
+    padding:22px;background:linear-gradient(145deg,#142239,#101a2c);
+    border:1px solid var(--border);border-radius:15px;transition:.2s
+}
+.info-card:hover{transform:translateY(-3px);border-color:#3972ad}
+.info-top{display:flex;align-items:center;gap:13px;margin-bottom:17px}
+.info-icon{
+    width:43px;height:43px;display:grid;place-items:center;border-radius:12px;
+    background:#19365e;color:#60a5fa;font-size:21px
+}
+.info-icon.purple{background:#30244c;color:#c4b5fd}
+.info-card h3{font:600 15px 'Space Grotesk'}
+.info-card p{font-size:12px;color:var(--muted)}
+.info-value{font-size:15px!important;color:#60a5fa!important;font-weight:700;margin-top:7px}
+.quick-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.quick-card{
+    display:block;text-decoration:none;color:var(--text);padding:19px;
+    border:1px solid var(--border);background:#111f35;border-radius:14px;transition:.2s
+}
+.quick-card:hover{transform:translateY(-3px);background:#172b49;border-color:#3972ad}
+.quick-icon{
+    width:39px;height:39px;display:grid;place-items:center;border-radius:11px;
+    background:#1b3b65;color:#93c5fd;font-size:19px;margin-bottom:14px
+}
+.quick-card h3{font:600 14px 'Space Grotesk';margin-bottom:6px}
+.quick-card p{font-size:11px;color:var(--muted);line-height:1.6}
+.quick-arrow{display:block;color:#60a5fa;font-size:12px;margin-top:13px}
+.footer{border-top:1px solid #1d2d44;margin-top:35px;padding-top:17px;color:#667993;font-size:11px}
+@media(max-width:1000px){.main{padding:28px 23px}.quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){
+    .layout{flex-direction:column}
+    .sidebar{width:100%;padding:18px;border-right:0;border-bottom:1px solid var(--border)}
+    .brand{margin:0 0 22px}
+    .nav-link{display:inline-flex;padding:10px 11px;margin:0 3px 5px 0}
+    .sidebar-bottom{margin-top:10px}
+    .logout{display:inline-flex;padding:10px 13px}
+    .main{padding:22px 15px}
+    .topbar{align-items:flex-start;flex-direction:column;margin-bottom:22px}
+    .topbar h1{font-size:24px}
+    .welcome{padding:25px 20px}
+    .welcome h2{font-size:22px}
+    .welcome-symbol{width:65px;height:65px;font-size:30px;border-radius:17px}
+    .info-grid{grid-template-columns:1fr}
+}
+@media(max-width:420px){
+    .welcome-symbol{display:none}
+    .quick-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+<div class="layout">
+
+<aside class="sidebar">
+    <div class="brand"><span class="brand-icon">✓</span>Smart<span>Attend</span></div>
+
+    <p class="menu-label">ADMIN MENU</p>
+
+    <a href="{% url 'dashboard' %}" class="nav-link active"><span class="nav-icon">▦</span>Dashboard</a>
+    <a href="{% url 'manage_users' %}" class="nav-link"><span class="nav-icon">♙</span>Manage Users</a>
+    <a href="{% url 'admin_attendance' %}" class="nav-link"><span class="nav-icon">▤</span>Attendance Records</a>
+    <a href="{% url 'department_report' %}" class="nav-link"><span class="nav-icon">▥</span>Department Report</a>
+    <a href="{% url 'student_report' %}" class="nav-link"><span class="nav-icon">♧</span>Student Reports</a>
+    <a href="{% url 'attendance_chart' %}" class="nav-link"><span class="nav-icon">▥</span>Attendance Analytics</a>
+
+    <div class="sidebar-bottom">
+        <a href="{% url 'logout' %}" class="logout"><span>↪</span>Logout</a>
+    </div>
+</aside>
+
+<main class="main">
+
+    <header class="topbar">
+        <div>
+            <h1>Admin Dashboard</h1>
+            <p>Your central workspace for managing SmartAttend</p>
+        </div>
+        <span class="role"><span class="role-dot"></span>ADMIN PORTAL</span>
+    </header>
+
+    <section class="welcome">
+        <div class="welcome-content">
+            <span class="welcome-tag">SYSTEM ADMINISTRATION</span>
+            <h2>Welcome back, {{ request.user.username }}!</h2>
+            <p>Manage user accounts, review attendance activity and monitor department performance from one central workspace.</p>
+            <div class="meta-row">
+                <span class="department">✦ Role: {{ user_profile.role }}</span>
+                <span class="department">✦ Department: {{ user_profile.department }}</span>
+            </div>
+        </div>
+        <div class="welcome-symbol">🛡️</div>
+    </section>
+
+    <div class="section-heading">
+        <p class="section-label">ADMINISTRATOR PROFILE</p>
+        <span class="section-note">Account overview</span>
+    </div>
+
+    <section class="info-grid">
+        <div class="info-card">
+            <div class="info-top">
+                <div class="info-icon">♙</div>
+                <h3>Account Information</h3>
+            </div>
+            <p>Currently signed in as</p>
+            <p class="info-value">{{ request.user.username }}</p>
+        </div>
+
+        <div class="info-card">
+            <div class="info-top">
+                <div class="info-icon purple">✦</div>
+                <h3>Access Role</h3>
+            </div>
+            <p>Your current system permission level</p>
+            <p class="info-value">{{ user_profile.role }}</p>
+        </div>
+    </section>
+
+    <div class="section-heading">
+        <p class="section-label">QUICK ACCESS</p>
+        <span class="section-note">Go directly to a section</span>
+    </div>
+
+    <section class="quick-grid">
+        <a href="{% url 'manage_users' %}" class="quick-card">
+            <div class="quick-icon">♙</div>
+            <h3>User Management</h3>
+            <p>Add, edit and manage student and faculty accounts.</p>
+            <span class="quick-arrow">Open section →</span>
+        </a>
+
+        <a href="{% url 'admin_attendance' %}" class="quick-card">
+            <div class="quick-icon">▤</div>
+            <h3>Attendance Records</h3>
+            <p>Review attendance entries across the system.</p>
+            <span class="quick-arrow">Open section →</span>
+        </a>
+
+        <a href="{% url 'department_report' %}" class="quick-card">
+            <div class="quick-icon">▥</div>
+            <h3>Department Report</h3>
+            <p>Review attendance information department-wise.</p>
+            <span class="quick-arrow">Open section →</span>
+        </a>
+
+        <a href="{% url 'student_report' %}" class="quick-card">
+            <div class="quick-icon">♧</div>
+            <h3>Student Reports</h3>
+            <p>Review individual student attendance summaries.</p>
+            <span class="quick-arrow">Open section →</span>
+        </a>
+
+        <a href="{% url 'attendance_chart' %}" class="quick-card">
+            <div class="quick-icon">▥</div>
+            <h3>Attendance Analytics</h3>
+            <p>View the attendance overview and visual statistics.</p>
+            <span class="quick-arrow">Open section →</span>
+        </a>
+    </section>
+
+    <footer class="footer">SmartAttend · Attendance Management System</footer>
+
+</main>
+</div>
+</body>
+</html>

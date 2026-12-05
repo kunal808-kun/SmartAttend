@@ -1,0 +1,465 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartAttend | Mark Attendance</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #080f1e;
+            color: #f1f5f9;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .sidebar {
+            width: 245px;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background: #0d172b;
+            border-right: 1px solid #1e2d48;
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 45px;
+            padding-left: 10px;
+        }
+
+        .brand span {
+            color: #3b82f6;
+        }
+
+        .menu-label {
+            color: #64748b;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            padding: 0 10px;
+            margin-bottom: 15px;
+        }
+
+        .nav-link {
+            display: block;
+            padding: 13px 14px;
+            margin-bottom: 7px;
+            border-radius: 9px;
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: #172b4b;
+            color: #60a5fa;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+        }
+
+        .logout {
+            color: #f87171;
+        }
+
+        .main {
+            margin-left: 245px;
+            padding: 40px;
+            max-width: 1600px;
+        }
+
+        .eyebrow {
+            color: #60a5fa;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            margin-bottom: 9px;
+        }
+
+        h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 30px;
+        }
+
+        .subtitle {
+            color: #94a3b8;
+            font-size: 14px;
+            margin-top: 8px;
+            margin-bottom: 30px;
+        }
+
+        .info-card {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: linear-gradient(110deg, #112b50, #10213b);
+            border: 1px solid #24436c;
+            border-radius: 13px;
+            padding: 18px 20px;
+            margin-bottom: 25px;
+        }
+
+        .info-icon {
+            width: 43px;
+            height: 43px;
+            display: grid;
+            place-items: center;
+            border-radius: 11px;
+            background: rgba(59, 130, 246, 0.18);
+            font-size: 20px;
+        }
+
+        .info-card strong {
+            display: block;
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .info-card p {
+            color: #94a3b8;
+            font-size: 12px;
+        }
+
+        .content-card {
+            background: #0d172b;
+            border: 1px solid #1e2d48;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .card-heading {
+            margin-bottom: 22px;
+        }
+
+        .card-heading h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 19px;
+        }
+
+        .card-heading p {
+            color: #64748b;
+            font-size: 12px;
+            margin-top: 6px;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        th {
+            background: #14233c;
+            color: #94a3b8;
+            text-align: left;
+            padding: 15px;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            white-space: nowrap;
+        }
+
+        th:first-child {
+            border-radius: 8px 0 0 8px;
+        }
+
+        th:last-child {
+            border-radius: 0 8px 8px 0;
+        }
+
+        td {
+            padding: 16px 15px;
+            border-bottom: 1px solid #1e2d48;
+            color: #cbd5e1;
+            font-size: 13px;
+        }
+
+        tbody tr:hover {
+            background: #111f35;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .student-name {
+            color: #f1f5f9;
+            font-weight: 600;
+        }
+
+        .roll {
+            color: #93c5fd;
+            font-family: monospace;
+        }
+
+        select {
+            min-width: 125px;
+            padding: 9px 12px;
+            background: #111f35;
+            color: #f1f5f9;
+            border: 1px solid #293952;
+            border-radius: 8px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 12px;
+            outline: none;
+            cursor: pointer;
+        }
+
+        select:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+        }
+
+        select option {
+            background: #111f35;
+        }
+
+        .form-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .footer-note {
+            color: #64748b;
+            font-size: 12px;
+        }
+
+        .submit-btn {
+            padding: 13px 22px;
+            background: linear-gradient(100deg, #2563eb, #3b82f6);
+            color: white;
+            border: none;
+            border-radius: 9px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 22px rgba(37, 99, 235, 0.3);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 45px 15px;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        @media (max-width: 900px) {
+            .sidebar {
+                width: 205px;
+            }
+
+            .main {
+                margin-left: 205px;
+                padding: 30px 22px;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+                padding: 18px;
+                border-right: none;
+                border-bottom: 1px solid #1e2d48;
+            }
+
+            .brand {
+                margin-bottom: 18px;
+            }
+
+            .menu-label {
+                display: none;
+            }
+
+            .nav-link {
+                display: inline-block;
+                margin: 3px;
+                padding: 9px 11px;
+                font-size: 12px;
+            }
+
+            .sidebar-bottom {
+                margin-top: 8px;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 25px 15px;
+            }
+
+            h1 {
+                font-size: 25px;
+            }
+
+            .content-card {
+                padding: 17px 12px;
+            }
+
+            .form-footer {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            .submit-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <aside class="sidebar">
+
+        <div class="brand">Smart<span>Attend</span></div>
+
+        <div class="menu-label">FACULTY MENU</div>
+
+        <nav>
+            <a href="{% url 'dashboard' %}" class="nav-link">Dashboard</a>
+            <a href="{% url 'mark_attendance' %}" class="nav-link active">Mark Attendance</a>
+            <a href="{% url 'create_session' %}" class="nav-link">Create Session</a>
+            <a href="{% url 'faculty_attendance' %}" class="nav-link">Attendance History</a>
+            <a href="{% url 'faculty_sessions' %}" class="nav-link">My Sessions</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="{% url 'logout' %}" class="nav-link logout">Logout ↗</a>
+        </div>
+
+    </aside>
+
+    <main class="main">
+
+        <div class="eyebrow">ATTENDANCE MANAGEMENT</div>
+
+        <h1>Mark Student Attendance</h1>
+
+        <p class="subtitle">
+            Select the attendance status for each student and submit the records.
+        </p>
+
+        <div class="info-card">
+            <div class="info-icon">📋</div>
+            <div>
+                <strong>Manual Attendance Entry</strong>
+                <p>Review each student and select Present or Absent before submitting.</p>
+            </div>
+        </div>
+
+        <section class="content-card">
+
+            <div class="card-heading">
+                <h2>Student Records</h2>
+                <p>Update the attendance status for the students listed below.</p>
+            </div>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="table-wrapper">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Username</th>
+                                <th>Roll Number</th>
+                                <th>Department</th>
+                                <th>Attendance Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for student in students %}
+
+                            <tr>
+                                <td class="student-name">
+                                    {{ student.user.username }}
+                                </td>
+
+                                <td class="roll">
+                                    {{ student.roll_number }}
+                                </td>
+
+                                <td>
+                                    {{ student.department }}
+                                </td>
+
+                                <td>
+                                    <select name="attendance_{{ student.id }}">
+                                        <option value="PRESENT">Present</option>
+                                        <option value="ABSENT">Absent</option>
+                                    </select>
+                                </td>
+                            </tr>
+
+                            {% empty %}
+
+                            <tr>
+                                <td colspan="4" class="empty-state">
+                                    No students found.
+                                </td>
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+                    </table>
+
+                </div>
+
+                <div class="form-footer">
+                    <span class="footer-note">
+                        Please review all selections before submitting.
+                    </span>
+
+                    <button type="submit" class="submit-btn">
+                        Submit Attendance →
+                    </button>
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

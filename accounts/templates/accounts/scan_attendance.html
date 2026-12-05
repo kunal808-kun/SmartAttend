@@ -1,0 +1,639 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scan Attendance | SmartAttend</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #080f1e;
+            color: #f1f5f9;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: #0d172b;
+            border-bottom: 1px solid #1e2d48;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 23px;
+            font-weight: 700;
+            color: #60a5fa;
+        }
+
+        .logout {
+            color: #f87171;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 9px 16px;
+            border: 1px solid #7f303d;
+            border-radius: 8px;
+            transition: 0.2s;
+        }
+
+        .logout:hover {
+            background: #3b1823;
+        }
+
+        .main {
+            min-height: calc(100vh - 75px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 35px 20px;
+        }
+
+        .attendance-card {
+            width: 100%;
+            max-width: 510px;
+            background: #0d172b;
+            border: 1px solid #1e2d48;
+            border-radius: 18px;
+            padding: 38px;
+            text-align: center;
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.2);
+        }
+
+        .icon {
+            width: 65px;
+            height: 65px;
+            margin: 0 auto 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #172b4d;
+            border: 1px solid #29436c;
+            border-radius: 18px;
+            font-size: 30px;
+        }
+
+        h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 26px;
+            margin-bottom: 10px;
+        }
+
+        .welcome {
+            color: #94a3b8;
+            font-size: 14px;
+            margin-bottom: 28px;
+        }
+
+        .message {
+            padding: 13px 16px;
+            border-radius: 9px;
+            margin-bottom: 22px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .message.success {
+            background: #143326;
+            border: 1px solid #26734d;
+            color: #86efac;
+        }
+
+        .message.error {
+            background: #3b1c26;
+            border: 1px solid #873747;
+            color: #fca5a5;
+        }
+
+        .session-box {
+            background: #101f36;
+            border: 1px solid #29436c;
+            padding: 22px;
+            border-radius: 12px;
+            margin-bottom: 22px;
+        }
+
+        .session-label {
+            color: #94a3b8;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .session-code {
+            color: #60a5fa;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 25px;
+            font-weight: 700;
+            overflow-wrap: anywhere;
+        }
+
+        .instruction {
+            color: #94a3b8;
+            font-size: 13px;
+            margin-bottom: 22px;
+            line-height: 1.6;
+        }
+
+        .location-status {
+            color: #60a5fa;
+            font-size: 13px;
+            line-height: 1.6;
+            margin: 12px 0 15px;
+        }
+
+        .camera-section {
+            background: #101f36;
+            border: 1px solid #29436c;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 22px;
+            text-align: center;
+        }
+
+        .camera-section h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 17px;
+            margin-bottom: 12px;
+        }
+
+        #video {
+            width: 100%;
+            max-height: 300px;
+            object-fit: cover;
+            border-radius: 10px;
+            background: #080d1e;
+            border: 1px solid #29436c;
+            transform: scaleX(-1);
+        }
+
+        #canvas {
+            display: none;
+        }
+
+        .camera-btn {
+            width: 100%;
+            background: #172b4d;
+            color: #bfdbfe;
+            border: 1px solid #31517d;
+            padding: 12px;
+            border-radius: 9px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 12px;
+            transition: 0.2s;
+        }
+
+        .camera-btn:hover {
+            background: #203c66;
+        }
+
+        .camera-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .face-status {
+            color: #60a5fa;
+            font-size: 13px;
+            margin-top: 12px;
+            line-height: 1.5;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 9px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .submit-btn:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .empty-state {
+            background: #291c29;
+            border: 1px solid #713344;
+            color: #fca5a5;
+            padding: 18px;
+            border-radius: 10px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            margin-top: 25px;
+        }
+
+        .back-link {
+            color: #60a5fa;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .back-link:hover {
+            color: #93c5fd;
+        }
+
+        @media (max-width: 500px) {
+            .navbar {
+                padding: 17px 20px;
+            }
+
+            .brand {
+                font-size: 20px;
+            }
+
+            .attendance-card {
+                padding: 27px 20px;
+            }
+
+            h1 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="brand">SmartAttend</div>
+    <a href="{% url 'logout' %}" class="logout">Logout</a>
+</header>
+
+<main class="main">
+
+    <section class="attendance-card">
+
+        <div class="icon">✓</div>
+
+        <h1>Student Attendance</h1>
+
+        <p class="welcome">
+            Welcome, {{ request.user.username }}
+        </p>
+
+        {% if message %}
+            <div class="message {% if 'successfully' in message or 'already been recorded' in message %}success{% else %}error{% endif %}">
+                {{ message }}
+            </div>
+        {% endif %}
+
+        {% if session_code %}
+
+            <div class="session-box">
+                <div class="session-label">Active Session Code</div>
+                <div class="session-code">{{ session_code }}</div>
+            </div>
+
+            <p class="instruction">
+                Your attendance session is available.
+                Capture your face and allow location access
+                before marking attendance.
+            </p>
+
+            <form method="POST"
+                  id="attendance-form"
+                  enctype="multipart/form-data">
+
+                {% csrf_token %}
+
+                <input type="hidden"
+                       name="code"
+                       value="{{ session_code }}">
+
+                <input type="hidden"
+                       name="latitude"
+                       id="latitude">
+
+                <input type="hidden"
+                       name="longitude"
+                       id="longitude">
+
+                <input type="hidden"
+                       name="accuracy"
+                       id="accuracy">
+
+                <div class="camera-section">
+
+                    <h3>Face Verification</h3>
+
+                    <video id="video"
+                           autoplay
+                           playsinline
+                           muted>
+                    </video>
+
+                    <canvas id="canvas"></canvas>
+
+                    <input type="file"
+                           name="face_image"
+                           id="face_image"
+                           accept="image/jpeg,image/png"
+                           hidden
+                           required>
+
+                    <button type="button"
+                            class="camera-btn"
+                            id="start-camera">
+                        Start Camera
+                    </button>
+
+                    <button type="button"
+                            class="camera-btn"
+                            id="capture-face"
+                            disabled>
+                        Capture Face
+                    </button>
+
+                    <p class="face-status" id="face-status">
+                        Start your camera to capture your face.
+                    </p>
+
+                </div>
+
+                <p id="location-status" class="location-status">
+                    Your live location will be checked before attendance is marked.
+                </p>
+
+                <button type="submit"
+                        class="submit-btn"
+                        id="submit-btn"
+                        disabled>
+                    Mark Attendance
+                </button>
+
+            </form>
+
+        {% else %}
+
+            <div class="empty-state">
+                No valid session code found. Please scan a valid attendance QR code.
+            </div>
+
+        {% endif %}
+
+        <div class="footer-links">
+            <a href="{% url 'dashboard' %}" class="back-link">
+                ← Back to Dashboard
+            </a>
+        </div>
+
+    </section>
+
+</main>
+
+<script>
+    const attendanceForm = document.getElementById('attendance-form');
+
+    if (attendanceForm) {
+
+        const statusText = document.getElementById('location-status');
+        const faceStatus = document.getElementById('face-status');
+        const submitBtn = document.getElementById('submit-btn');
+
+        const video = document.getElementById('video');
+        const canvas = document.getElementById('canvas');
+
+        const startCamera = document.getElementById('start-camera');
+        const captureFace = document.getElementById('capture-face');
+        const faceImage = document.getElementById('face_image');
+
+        let cameraStream = null;
+        let isSubmitting = false;
+
+        // START CAMERA
+        startCamera.addEventListener('click', async function() {
+
+            try {
+
+                if (!navigator.mediaDevices ||
+                    !navigator.mediaDevices.getUserMedia) {
+                    faceStatus.textContent =
+                        'Camera access is not supported by this browser or connection.';
+                    return;
+                }
+
+                cameraStream = await navigator.mediaDevices.getUserMedia({
+                    video: {
+                        facingMode: 'user'
+                    },
+                    audio: false
+                });
+
+                video.srcObject = cameraStream;
+
+                await video.play();
+
+                startCamera.disabled = true;
+                captureFace.disabled = false;
+
+                faceStatus.textContent =
+                    'Camera started. Position your face clearly.';
+
+            } catch (error) {
+
+                faceStatus.textContent =
+                    'Unable to access camera. Please allow camera permission.';
+
+            }
+
+        });
+
+
+        // CAPTURE FACE
+        captureFace.addEventListener('click', function() {
+
+            if (!video.videoWidth || !video.videoHeight) {
+
+                faceStatus.textContent =
+                    'Camera is not ready. Please try again.';
+
+                return;
+            }
+
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+
+            const context = canvas.getContext('2d');
+
+            // Mirror the captured image to match the video preview.
+            context.translate(canvas.width, 0);
+            context.scale(-1, 1);
+
+            context.drawImage(
+                video,
+                0,
+                0,
+                canvas.width,
+                canvas.height
+            );
+
+            canvas.toBlob(function(blob) {
+
+                if (!blob) {
+
+                    faceStatus.textContent =
+                        'Unable to capture image. Please try again.';
+
+                    return;
+                }
+
+                const file = new File(
+                    [blob],
+                    'student_face.jpg',
+                    { type: 'image/jpeg' }
+                );
+
+                const dataTransfer = new DataTransfer();
+
+                dataTransfer.items.add(file);
+
+                faceImage.files = dataTransfer.files;
+
+                faceStatus.textContent =
+                    'Face captured successfully! You can now mark attendance.';
+
+                submitBtn.disabled = false;
+                captureFace.disabled = true;
+
+                if (cameraStream) {
+
+                    cameraStream.getTracks().forEach(function(track) {
+                        track.stop();
+                    });
+
+                    cameraStream = null;
+                }
+
+                video.srcObject = null;
+
+            }, 'image/jpeg', 0.95);
+
+        });
+
+
+        // GET GPS AND SUBMIT ATTENDANCE
+        attendanceForm.addEventListener('submit', function(event) {
+
+            event.preventDefault();
+
+            if (isSubmitting) {
+                return;
+            }
+
+            if (!faceImage.files.length) {
+
+                faceStatus.textContent =
+                    'Please capture your face before marking attendance.';
+
+                return;
+            }
+
+            if (!navigator.geolocation) {
+
+                statusText.textContent =
+                    'Your browser does not support GPS location.';
+
+                return;
+            }
+
+            statusText.textContent =
+                'Getting your live location...';
+
+            submitBtn.disabled = true;
+
+            navigator.geolocation.getCurrentPosition(
+
+                function(position) {
+
+                    document.getElementById('latitude').value =
+                        position.coords.latitude;
+
+                    document.getElementById('longitude').value =
+                        position.coords.longitude;
+
+                    document.getElementById('accuracy').value =
+                        position.coords.accuracy;
+
+                    statusText.textContent =
+                        'Location captured. Verifying face and attendance...';
+
+                    isSubmitting = true;
+
+                    // Submit the form with GPS data and captured image.
+                    attendanceForm.submit();
+
+                },
+
+                function(error) {
+
+                    if (error.code === error.PERMISSION_DENIED) {
+
+                        statusText.textContent =
+                            'Location permission denied. Please allow location access.';
+
+                    } else if (error.code === error.TIMEOUT) {
+
+                        statusText.textContent =
+                            'Location request timed out. Please try again.';
+
+                    } else {
+
+                        statusText.textContent =
+                            'Unable to get your location. Please try again.';
+
+                    }
+
+                    submitBtn.disabled = false;
+
+                },
+
+                {
+                    enableHighAccuracy: true,
+                    timeout: 15000,
+                    maximumAge: 0
+                }
+
+            );
+
+        });
+
+    }
+</script>
+
+</body>
+</html>
